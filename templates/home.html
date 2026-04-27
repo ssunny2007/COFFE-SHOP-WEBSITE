@@ -1,0 +1,35 @@
+ 
+ {% extends 'base.html' %}
+ 
+{% block content %}
+
+    <h1>
+    feel good coffee
+</h1>
+<div class="row">
+    {% for coffee in coffees %}
+    <div class="col">
+        <div class="card" style="width: 18rem;">
+            {% if coffee.img %}
+            <img class="card-img-top" src="{{ coffee.img.url }}" alt="{{ coffee.name }}">
+            {% else %}
+            <img class="card-img-top" src="https://via.placeholder.com/286x180?text=No+Image" alt="No image">
+            {% endif %}
+  <div class="card-body">
+    <h5 class="card-title">{{coffee.name}}</h5>
+    <p class="card-text">Price: ${{coffee.price}}</p>
+    <p class="card-text">Quantity: {{coffee.quantity}}</p>
+    <a href="#" class="btn btn-primary">Add to cart</a>
+        </div>
+  </div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}
+
+
+
+
+
+    
+
